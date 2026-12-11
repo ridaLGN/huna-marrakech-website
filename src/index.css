@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   HUNA design tokens
+   Burgundy + cream are the signature. Steel and walnut echo the café
+   (brushed-steel trays and stools, round walnut tables, burgundy zellige).
+------------------------------------------------------------------- */
+@theme {
+  --color-burgundy: #641d2b;
+  --color-burgundy-deep: #43121d;
+  --color-burgundy-soft: #8a3445;
+  --color-cream: #f8f3e8;
+  --color-offwhite: #fffdf7;
+  --color-beige: #e9dfd1;
+  --color-charcoal: #242020;
+  --color-steel: #b9b6b1;
+  --color-walnut: #5a3524;
+
+  --font-display: 'Fraunces Variable', 'Georgia', serif;
+  --font-sans: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-logo: 'Bagel Fat One', 'Fraunces Variable', serif;
+  --font-hand: 'Gaegu', 'Comic Sans MS', cursive;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-offwhite font-sans text-charcoal antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    @apply bg-burgundy text-cream;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-burgundy);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-cream);
+  }
+  img {
+    @apply select-none;
+  }
+}
+
+@layer components {
+  /* Small uppercase label used above headings */
+  .eyebrow {
+    @apply font-sans text-[0.7rem] font-semibold tracking-[0.28em] uppercase;
+  }
+  /* Editorial display headline */
+  .display {
+    @apply font-display font-medium tracking-[-0.02em];
+    font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 144;
+    line-height: 0.92;
+  }
+  .display-italic {
+    @apply font-display italic;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+  /* Buttons: squared, editorial — no pill clichés */
+  .btn {
+    @apply relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden px-7 py-3.5
+      text-[0.72rem] font-semibold tracking-[0.22em] uppercase transition-colors duration-500;
+  }
+  .btn::before {
+    content: '';
+    @apply absolute inset-0 -z-10 origin-bottom scale-y-0 transition-transform duration-500;
+    transition-timing-function: var(--ease-out-expo);
+  }
+  .btn:hover::before {
+    @apply origin-top scale-y-100;
+  }
+  .btn-cream {
+    @apply isolate bg-cream text-burgundy-deep;
+  }
+  .btn-cream::before {
+    @apply bg-beige;
+  }
+  .btn-burgundy {
+    @apply isolate bg-burgundy text-cream;
+  }
+  .btn-burgundy::before {
+    @apply bg-burgundy-deep;
+  }
+  .btn-outline-cream {
+    @apply isolate border border-cream/50 text-cream hover:text-burgundy-deep;
+  }
+  .btn-outline-cream::before {
+    @apply bg-cream;
+  }
+  .btn-outline-burgundy {
+    @apply isolate border border-burgundy/40 text-burgundy hover:text-cream;
+  }
+  .btn-outline-burgundy::before {
+    @apply bg-burgundy;
+  }
+  /* Underline-draw link */
+  .link-draw {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.5s var(--ease-out-expo);
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Burgundy zellige wall — the tiled bar at HUNA, drawn in CSS */
+  .zellige {
+    background-color: var(--color-burgundy);
+    background-image:
+      linear-gradient(90deg, rgb(255 253 247 / 0.55) 0 2px, transparent 2px),
+      linear-gradient(0deg, rgb(255 253 247 / 0.55) 0 2px, transparent 2px),
+      linear-gradient(115deg, rgb(255 255 255 / 0.12), transparent 40%, rgb(0 0 0 / 0.14) 70%, transparent);
+    background-size: 34px 88px, 34px 88px, 100% 100%;
+  }
+  .zellige-offset {
+    background-image:
+      linear-gradient(90deg, rgb(255 253 247 / 0.5) 0 2px, transparent 2px),
+      linear-gradient(0deg, rgb(255 253 247 / 0.5) 0 2px, transparent 2px),
+      linear-gradient(90deg, rgb(255 253 247 / 0.5) 0 2px, transparent 2px);
+    background-size: 34px 88px, 34px 88px, 34px 88px;
+    background-position: 0 0, 0 0, 17px 44px;
+  }
+  /* Film grain to soften flat colour fields */
+  .grain::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
